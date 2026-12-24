@@ -6,6 +6,21 @@
     <p class="cny-lead">平素より千房をご愛顧いただき、誠にありがとうございます。<br class="cny-pc">期間中、一部の店舗にて営業時間の変更・休業がございます。<br class="cny-pc">ご来店の際は、各店舗の営業時間をご確認くださいませ。</p>
   </div>
 
+  <div class="cny-fee">
+    <p class="cny-fee-h">年末年始料金のご案内</p>
+    <p class="cny-fee-lead">下記の店舗・日程は、年末年始料金として、<b>ご飲食代の10％をサービス料として頂戴いたします。</b>あらかじめご了承くださいませ。</p>
+    <dl class="cny-fee-list">
+      <dt>12月29日（火）〜1月3日（日）</dt>
+      <dd>道頓堀ビル店／千日前本店</dd>
+      <dt>12月30日（水）〜1月3日（日）</dt>
+      <dd>曽根崎支店／リノアス八尾支店／ヨドバシHD池袋ビル支店／有明ガーデン支店／ららぽーと名古屋みなとアクルス店／舞 イクスピアリ店</dd>
+      <dt>下記の日程（休業日を除く）</dt>
+      <dd><span class="cny-fee-s">堺高島屋支店／京都アバンティ支店</span>12月30日・31日、1月3日<em>（1月1日・2日は休業）</em></dd>
+      <dd><span class="cny-fee-s">ハービスPLAZA梅田支店</span>12月30日、1月2日・3日<em>（12月31日・1月1日は休業）</em></dd>
+      <dd><span class="cny-fee-s">あべのキューズモール支店／京橋京阪モール支店</span>12月30日・31日、1月2日・3日<em>（1月1日は休業）</em></dd>
+      <dd><span class="cny-fee-s">名代JO-TERRACE OSAKA店</span>12月30日・31日、1月3日<em>（1月1日・2日は休業）</em></dd>
+    </dl>
+  </div>
   <div class="cny-stick">
     <p class="cny-label">日付で探す</p>
     <div class="cny-chips" id="cny-chips"></div>
@@ -118,6 +133,22 @@
 .cny-foot p{margin:2px 0}
 @media(max-width:480px){.cny-sp{display:inline}.cny-pc{display:none}.cny-period{flex-direction:column;gap:0}.cny-period i{line-height:1.2}.cny-card{padding:16px 14px 14px}}
 @media(prefers-reduced-motion:reduce){.cny-chip,.cny-links a{transition:none}}
+
+.cny-fee{margin:22px 0 4px;padding:18px 18px 14px;border:1px solid var(--gold);background:#fff;border-radius:3px}
+.cny-fee-h{margin:0 0 8px;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-size:17px;font-weight:600;color:var(--red);letter-spacing:.08em}
+.cny-fee-lead{margin:0 0 12px;font-size:14px}
+.cny-fee-lead b{color:var(--red)}
+.cny-fee-list{margin:0;font-size:14px}
+.cny-fee-list dt{margin:12px 0 2px;padding-left:8px;border-left:3px solid var(--red);font-weight:700}
+.cny-fee-list dd{margin:2px 0 0 11px;color:var(--ink)}
+.cny-fee-s{display:block;font-weight:500}
+.cny-fee-list em{font-style:normal;color:var(--sub);font-size:13px;margin-left:4px}
+@media(max-width:480px){.cny-fee{padding:16px 14px 12px}.cny-fee-list em{display:block;margin-left:0}}
+
+.cny-fee-tag{display:inline-block;margin:4px 0 0;padding:2px 8px;border:1px solid var(--red);border-radius:2px;background:var(--red-soft);color:var(--red);font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}
+.cny-days .cny-fee-tag{display:block;width:max-content;max-width:100%;white-space:normal}
+.cny-big+.cny-fee-tag,.cny-dn+.cny-fee-tag{margin-left:8px}
+.cny-fee-note{margin:10px 0 0;font-size:13px;color:var(--red);background:var(--red-soft);border-left:2px solid var(--red);padding:8px 10px}
 </style>
 
 <script>
@@ -227,10 +258,26 @@
     };
   }
 
+  /* 年末年始料金（ご飲食代の10％をサービス料として頂戴する店舗・日） */
+  var D6 = ['2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03'];
+  var D5 = ['2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03'];
+  var FEE = [
+    ['道頓堀ビル', D6], ['千日前本店', D6],
+    ['曽根崎', D5], ['八尾', D5], ['池袋', D5], ['有明ガーデン', D5], ['ららぽーと', D5], ['イクスピアリ', D5],
+    ['堺', ['2026-12-30','2026-12-31','2027-01-03']],
+    ['京都アバンティ', ['2026-12-30','2026-12-31','2027-01-03']],
+    ['ハービス', ['2026-12-30','2027-01-02','2027-01-03']],
+    ['あべの', ['2026-12-30','2026-12-31','2027-01-02','2027-01-03']],
+    ['京橋京阪', ['2026-12-30','2026-12-31','2027-01-02','2027-01-03']],
+    ['名代', ['2026-12-30','2026-12-31','2027-01-03']]
+  ];
+  function feeDays(s){ for (var i = 0; i < FEE.length; i++) { if (s.name.indexOf(FEE[i][0]) >= 0) return FEE[i][1]; } return null; }
+  function feeTag(s, key){ var f = feeDays(s); return (f && f.indexOf(key) >= 0) ? '<span class="cny-fee-tag">年末年始料金（サービス料10％）</span>' : ''; }
+
   function table(s){
     return '<table class="cny-days">' + DATA.dates.map(function(x, i){
       var t = dayText(s.days[i]);
-      return '<tr><td' + ((x.dow === 0 || x.holiday) ? ' class="cny-hol"' : '') + '>' + esc(x.label) + '</td><td class="cny-s-' + t.c + '">' + esc(t.t) + (t.n ? '<span class="cny-dn">' + esc(t.n) + '</span>' : '') + '</td></tr>';
+      return '<tr><td' + ((x.dow === 0 || x.holiday) ? ' class="cny-hol"' : '') + '>' + esc(x.label) + '</td><td class="cny-s-' + t.c + '">' + esc(t.t) + (t.n ? '<span class="cny-dn">' + esc(t.n) + '</span>' : '') + (t.c === 'closed' ? '' : feeTag(s, x.key)) + '</td></tr>';
     }).join('') + '</table>';
   }
 
@@ -239,7 +286,7 @@
     var anyChange = s.days.some(changed);
     if (di >= 0) {
       var t = dayText(s.days[di]);
-      h += '<span class="cny-badge cny-big cny-b-' + t.c + '">' + esc(t.t) + '</span>' + (t.n ? '<span class="cny-dn">' + esc(t.n) + '</span>' : '');
+      h += '<span class="cny-badge cny-big cny-b-' + t.c + '">' + esc(t.t) + '</span>' + (t.n ? '<span class="cny-dn">' + esc(t.n) + '</span>' : '') + (t.c === 'closed' ? '' : feeTag(s, DATA.dates[di].key));
       if (anyChange) {
         h += '<div><button class="cny-more" data-id="' + esc(s.id) + '">' + (state.open[s.id] ? '▲ 閉じる' : '▼ 期間中の営業時間を見る') + '</button></div>';
         if (state.open[s.id]) h += table(s);
@@ -251,6 +298,7 @@
     } else {
       h += table(s);
     }
+    if (feeDays(s)) h += '<p class="cny-fee-note">【年末年始料金】対象日は、ご飲食代の10％をサービス料として頂戴いたします。</p>';
     if (s.hours) h += '<p class="cny-hours">通常の営業時間：' + esc(s.hours) + '</p>';
     if (s.note) h += '<p class="cny-note">' + esc(s.note) + '</p>';
     var links = '';
